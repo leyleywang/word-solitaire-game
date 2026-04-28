@@ -91,11 +91,12 @@ class App {
         const word = this.userInputEl.value;
         const result = this.game.submitWord(word);
         
+        this.userInputEl.value = '';
+        this.userInputEl.focus();
+        
         if (result.success) {
             this.showSuccessMessage(result.message);
-            this.userInputEl.value = '';
             this.updateUI();
-            this.userInputEl.focus();
         } else {
             this.showErrorMessage(result.message);
             
